@@ -4,4 +4,8 @@
     <item name="last_background" type="id" />
     <!-- Remembers whether a cost label currently shows the coin in front of it. -->
     <item name="last_coin" type="id" />
+    <!-- Tag keys for view state. The plain android:tag is reserved for ThemeManager. -->
+    <item name="last_image" type="id" />
+    <item name="row_position" type="id" />
+    <item name="farm_holder" type="id" />
 </resources>

@@ -12,6 +12,7 @@ import com.rama.fikret.economy.GameState;
 import com.rama.fikret.helpers.FarmArt;
 import com.rama.fikret.helpers.SystemBars;
 import com.rama.fikret.managers.FontManager;
+import com.rama.fikret.managers.ThemeManager;
 
 public class About extends Activity {
     @Override
@@ -22,6 +23,7 @@ public class About extends Activity {
         View root = findViewById(R.id.root);
         SystemBars.applyInsets(root);
         FontManager.apply(root, FontManager.get(this));
+        ThemeManager.applyTheme(root);
         TextView appName = findViewById(R.id.name_version);
         try {
             PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);

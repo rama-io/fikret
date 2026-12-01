@@ -14,10 +14,10 @@ public final class ViewUpdates {
     }
 
     public static void setImageResource(android.widget.ImageView view, int resId) {
-        if (Integer.valueOf(resId).equals(view.getTag())) {
+        if (Integer.valueOf(resId).equals(view.getTag(com.rama.fikret.R.id.last_image))) {
             return;
         }
-        view.setTag(resId);
+        view.setTag(com.rama.fikret.R.id.last_image, resId);
         view.setImageResource(resId);
     }
 

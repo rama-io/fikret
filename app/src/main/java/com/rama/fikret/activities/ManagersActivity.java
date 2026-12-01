@@ -167,6 +167,7 @@ public class ManagersActivity extends ListScreenActivity {
                 if (row == null) {
                     row = LayoutInflater.from(ManagersActivity.this).inflate(R.layout.list_item_manager, parent, false);
                     applyFont(row);
+                    applyTheme(row);
                     applyUnicodeFont(row.findViewById(R.id.manager_name));
                     applyUnicodeFont(row.findViewById(R.id.manager_description));
                     ((ImageView) row.findViewById(R.id.manager_picture))
@@ -183,7 +184,7 @@ public class ManagersActivity extends ListScreenActivity {
 
     private void wireListener(final View row) {
         row.findViewById(R.id.rescue_button).setOnClickListener(v -> {
-            int position = (Integer) row.getTag();
+            int position = (Integer) row.getTag(R.id.row_position);
             if (position >= rows.size()) {
                 return;
             }
@@ -225,7 +226,7 @@ public class ManagersActivity extends ListScreenActivity {
 
     @Override
     protected void bindRow(View row, int position) {
-        row.setTag(position);
+        row.setTag(R.id.row_position, position);
         if (position >= rows.size()) {
             return;
         }

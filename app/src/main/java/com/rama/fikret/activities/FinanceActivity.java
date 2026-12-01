@@ -188,7 +188,8 @@ public class FinanceActivity extends ListScreenActivity {
         applyFont(row);
         fillBars(inflater, (LinearLayout) row.findViewById(R.id.farm_sources), h.sources, false);
         fillBars(inflater, (LinearLayout) row.findViewById(R.id.farm_gardens), h.gardens, true);
-        row.setTag(h);
+        applyTheme(row);
+        row.setTag(R.id.farm_holder, h);
         return row;
     }
 
@@ -208,6 +209,7 @@ public class FinanceActivity extends ListScreenActivity {
         });
         content.findViewById(R.id.confirm_cancel).setOnClickListener(v -> dialog.dismiss());
         applyFont(content);
+        applyTheme(content);
         dialog.setContentView(content);
         dialog.show();
     }
@@ -240,10 +242,10 @@ public class FinanceActivity extends ListScreenActivity {
     @Override
     protected void bindRow(View row, int position) {
         FarmFinance f = farmAt(position);
-        if (f == null || !(row.getTag() instanceof FarmHolder)) {
+        if (f == null || !(row.getTag(R.id.farm_holder) instanceof FarmHolder)) {
             return;
         }
-        bindFarm((FarmHolder) row.getTag(), f);
+        bindFarm((FarmHolder) row.getTag(R.id.farm_holder), f);
     }
 
     private void bindFarm(FarmHolder h, FarmFinance f) {
@@ -386,6 +388,7 @@ public class FinanceActivity extends ListScreenActivity {
             ((TextView) view.findViewById(R.id.medal_caption)).setText(tile.caption);
             ((TextView) view.findViewById(R.id.medal_value)).setText(tile.value);
             applyFont(view);
+            applyTheme(view);
             addMedalCell(rowLayout, view);
 
             View next;
@@ -408,6 +411,7 @@ public class FinanceActivity extends ListScreenActivity {
                 }
                 h.nextCells.add(cell);
                 applyFont(next);
+                applyTheme(next);
                 applyUnicodeFont(next.findViewById(R.id.medal_caption));
             } else {
                 next = new View(this);

@@ -110,6 +110,7 @@ public class UpgradesActivity extends ListScreenActivity {
                     if (isHeader(position)) {
                         row = LayoutInflater.from(UpgradesActivity.this).inflate(R.layout.list_item_quick_buy, parent, false);
                         applyFont(row);
+                        applyTheme(row);
                         applyUnicodeFont(row.findViewById(R.id.quick_buy_name));
                         applyUnicodeFont(row.findViewById(R.id.quick_buy_description));
                         row.findViewById(R.id.quick_buy_button).setOnClickListener(v -> {
@@ -121,6 +122,7 @@ public class UpgradesActivity extends ListScreenActivity {
                     } else {
                         row = LayoutInflater.from(UpgradesActivity.this).inflate(R.layout.list_item_upgrade, parent, false);
                         applyFont(row);
+                        applyTheme(row);
                         applyUnicodeFont(row.findViewById(R.id.garden_name));
                         applyUnicodeFont(row.findViewById(R.id.upgrade_description));
                         wireListener(row);
@@ -134,7 +136,7 @@ public class UpgradesActivity extends ListScreenActivity {
 
     private void wireListener(final View row) {
         row.findViewById(R.id.activate_button).setOnClickListener(v -> {
-            int position = (Integer) row.getTag() - headerCount();
+            int position = (Integer) row.getTag(R.id.row_position) - headerCount();
             if (position < 0 || position >= rows.size()) {
                 return;
             }
@@ -148,7 +150,7 @@ public class UpgradesActivity extends ListScreenActivity {
 
     @Override
     protected void bindRow(View row, int position) {
-        row.setTag(position);
+        row.setTag(R.id.row_position, position);
         if (isHeader(position)) {
             ViewUpdates.setBackgroundColor(row.findViewById(R.id.quick_buy_button),
                     anyAffordable() ? ViewUpdates.themeColor(this, R.attr.accent) : ViewUpdates.color(this, R.color.disabled));

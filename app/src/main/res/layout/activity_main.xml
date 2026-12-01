@@ -18,6 +18,7 @@
 
             <ImageView
                 style="@style/Icon32"
+                android:tag="text"
                 android:src="@drawable/px_menu" />
         </FrameLayout>
 

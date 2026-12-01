@@ -27,6 +27,7 @@ import com.rama.fikret.helpers.SystemBars;
 import com.rama.fikret.helpers.ViewUpdates;
 import com.rama.fikret.managers.FontManager;
 import com.rama.fikret.managers.PrefsManager;
+import com.rama.fikret.managers.ThemeManager;
 
 public class Main extends Activity {
     private static final long TICK_MS = 100;
@@ -63,6 +64,7 @@ public class Main extends Activity {
         View root = findViewById(R.id.root);
         SystemBars.applyInsets(root);
         FontManager.apply(root, FontManager.get(this));
+        ThemeManager.applyTheme(root);
 
         moneyText = findViewById(R.id.money);
         multiplierButton = findViewById(R.id.multiplier);
@@ -116,6 +118,7 @@ public class Main extends Activity {
         View content = LayoutInflater.from(this).inflate(R.layout.dialog_menu, null);
         FontManager.apply(content, FontManager.get(this));
         dialog.setContentView(content);
+        ThemeManager.applyTheme(content);
 
         bindMenuItem(dialog, content, R.id.menu_map, new Intent(this, GameActivity.class));
         bindMenuItem(dialog, content, R.id.menu_managers, new Intent(this, ManagersActivity.class));
@@ -164,7 +167,7 @@ public class Main extends Activity {
     }
 
     private void bind(View row, int g) {
-        row.setTag(g);
+        row.setTag(R.id.row_position, g);
         final int w = world < 0 ? state.getCurrentWorld() : world;
         int count = state.getCount(w, g);
 
@@ -237,6 +240,7 @@ public class Main extends Activity {
             if (row == null) {
                 row = LayoutInflater.from(Main.this).inflate(R.layout.list_item_garden, parent, false);
                 FontManager.apply(row, FontManager.get(Main.this));
+                ThemeManager.applyTheme(row);
                 wireListeners(row);
             }
             bind(row, position);
@@ -246,18 +250,18 @@ public class Main extends Activity {
 
     private void wireListeners(final View row) {
         row.findViewById(R.id.buy_button).setOnClickListener(v -> {
-            int g = (Integer) row.getTag();
+            int g = (Integer) row.getTag(R.id.row_position);
             if (state.buy(state.getCurrentWorld(), g, MULTIPLIERS[multiplierIndex])) {
                 refresh();
             }
         });
         row.findViewById(R.id.buy_bird_btn).setOnClickListener(v -> {
-            int g = (Integer) row.getTag();
+            int g = (Integer) row.getTag(R.id.row_position);
             state.toggleBuyer(state.getCurrentWorld(), g);
             refresh();
         });
         row.findViewById(R.id.harvest_btn).setOnClickListener(v -> {
-            int g = (Integer) row.getTag();
+            int g = (Integer) row.getTag(R.id.row_position);
             if (state.harvest(state.getCurrentWorld(), g)) {
                 refresh();
             }

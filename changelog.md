@@ -1,5 +1,9 @@
 # Changelog
 
+## 14
+
+- Add logo back in the about page
+
 ## 13
 
 - Add cave farm

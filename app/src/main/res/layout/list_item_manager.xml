@@ -7,7 +7,7 @@
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:background="@drawable/px_circle"
-        android:backgroundTint="?attr/iconBg"
+        android:tag="iconBg"
         android:padding="10dp">
 
         <ImageView

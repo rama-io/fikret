@@ -58,6 +58,7 @@ public class TeleportActivity extends ListScreenActivity {
                 if (row == null) {
                     row = (TextView) LayoutInflater.from(TeleportActivity.this).inflate(R.layout.list_item_teleport, parent, false);
                     applyFont(row);
+                    applyTheme(row);
                 }
                 final int stageId = stages.get(position);
                 row.setText(Worlds.stageName(stageId));

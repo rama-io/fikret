@@ -15,6 +15,7 @@ import com.rama.fikret.helpers.FarmArt;
 import com.rama.fikret.helpers.SystemBars;
 import com.rama.fikret.helpers.ViewUpdates;
 import com.rama.fikret.managers.FontManager;
+import com.rama.fikret.managers.ThemeManager;
 
 public abstract class ListScreenActivity extends Activity {
     private int appliedStyle;
@@ -74,6 +75,7 @@ public abstract class ListScreenActivity extends Activity {
         View root = findViewById(R.id.root);
         SystemBars.applyInsets(root);
         FontManager.apply(root, FontManager.get(this));
+        ThemeManager.applyTheme(root);
 
         world = state.getCurrentWorld();
         moneyText = findViewById(R.id.money);
@@ -116,6 +118,10 @@ public abstract class ListScreenActivity extends Activity {
         for (int i = 0; i < list.getChildCount(); i++) {
             bindRow(list.getChildAt(i), first + i);
         }
+    }
+
+    protected void applyTheme(View view) {
+        ThemeManager.applyTheme(view);
     }
 
     protected void applyFont(View row) {
